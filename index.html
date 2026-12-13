@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <img src="RECORTE.jpeg" alt="logoLogin" class="logoLogin">
+    
+   <h1 class="tituloencabezadologin">PSICOTESTI</h1>
+
+    <div class="contenedorlogin2">
+
+        
+        <div class="contenedorlogin1">
+
+
+            <h2 class="titulo-login1">Iniciar sesión</h2>
+
+            <input type="text" id="usuario" class="input-login"
+            placeholder="Ingresa tu usuario">
+
+            <br><br>
+
+            <input type="password" id="contrasena" class="input-login"
+            placeholder="Ingresa tu contraseña">
+
+            <br><br>
+
+            <button type="button" class="btn-login" onclick="iniciarSesion()">
+                Ingresar
+            </button>
+             
+
+            <img src="RECORTE.jpeg" alt="logoLogin" class="logoLogin1">
+
+
+            <p id="mensaje"></p>
+
+
+        </div>
+
+    </div>
+
+<script>
+
+// VALIDAR USUARIO Y CONTRASEÑA
+function iniciarSesion() {
+
+    let usuario = document.getElementById("usuario").value;
+    let contrasena = document.getElementById("contrasena").value;
+
+    if (
+        (usuario === "jairo" && contrasena === "coronel") ||
+        (usuario === "magaly" && contrasena === "campos")
+    ) {
+
+        window.location.href = "bienvenido.html";
+
+    } else {
+
+        document.getElementById("mensaje").innerHTML =
+        "¡¡Usuario o contraseña incorrectos!!";
+
+    }
+
+}
+// ----------------------------------------------------------------
+
+// NAVEGACIÓN CON LAS CUATRO FLECHAS
+
+tabla.addEventListener("keydown", function(event) {
+
+    const celda = event.target.closest("td[contenteditable='true']");
+
+    if (!celda) return;
+
+    const fila = celda.parentElement;
+    const filaIndex = Array.from(tabla.rows).indexOf(fila);
+    const columnaIndex = celda.cellIndex;
+
+    let destinoFila = filaIndex;
+    let destinoColumna = columnaIndex;
+
+    const seleccion = window.getSelection();
+
+    // OBTENER POSICIÓN DEL CURSOR
+    function posicionCursor() {
+
+        if (!seleccion.rangeCount) return 0;
+
+        const rango = seleccion.getRangeAt(0);
+        const previo = rango.cloneRange();
+
+        previo.selectNodeContents(celda);
+        previo.setEnd(rango.startContainer, rango.startOffset);
+
+        return previo.toString().length;
+    }
+
+    const posicion = posicionCursor();
+    const longitud = celda.textContent.length;
+
+    // FLECHA DERECHA
+    if (event.key === "ArrowRight") {
+
+        if (posicion < longitud) return;
+
+        destinoColumna++;
+    }
+
+    // FLECHA IZQUIERDA
+    else if (event.key === "ArrowLeft") {
+
+        if (posicion > 0) return;
+
+        destinoColumna--;
+    }
+
+    // FLECHA ABAJO
+    else if (event.key === "ArrowDown") {
+
+        destinoFila++;
+    }
+
+    // FLECHA ARRIBA
+    else if (event.key === "ArrowUp") {
+
+        destinoFila--;
+    }
+
+    else {
+        return;
+    }
+
+    // COMPROBAR LÍMITES DE LA TABLA
+    if (
+        destinoFila < 0 ||
+        destinoFila >= tabla.rows.length ||
+        destinoColumna < 0 ||
+        destinoColumna >= tabla.rows[destinoFila].cells.length
+    ) {
+        event.preventDefault();
+        return;
+    }
+
+    event.preventDefault();
+
+    // SELECCIONAR NUEVA CELDA
+    const nuevaCelda =
+        tabla.rows[destinoFila].cells[destinoColumna];
+
+    nuevaCelda.focus();
+
+    // COLOCAR EL CURSOR
+    const rangoNuevo = document.createRange();
+
+    rangoNuevo.selectNodeContents(nuevaCelda);
+
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        rangoNuevo.collapse(false);
+    } else {
+        rangoNuevo.collapse(true);
+    }
+
+    seleccion.removeAllRanges();
+    seleccion.addRange(rangoNuevo);
+
+});
+// ----------------------------------------------------------------
+
+</script>
+
+</body>
+</html>
